@@ -1,0 +1,48 @@
+@model Entities.Dtos.ProductDto
+
+@{
+    ViewData["Title"] = "Asset Details";
+}
+
+
+<div class="card mt-4">
+    <div class="card-body">
+
+        <h2 class="card-title">@Model.ProductName</h2>
+
+        <hr />
+
+        <p class="fs-5">
+            <strong>Asset Value:</strong>
+            @Model.Price.ToString("c")
+        </p>
+
+    </div>
+</div>
+
+<div class="btn-group mt-3">
+
+    <a class="btn btn-secondary"
+       asp-controller="Home"
+       asp-action="Index">
+        <i class="fa-solid fa-house me-1"></i>
+        Home
+    </a>
+
+    <a class="btn btn-primary"
+       asp-controller="Product"
+       asp-action="Index">
+        <i class="fa-solid fa-computer me-1"></i>
+        Back to Assets
+    </a>
+
+</div>
+
+@section Header{
+    <div class="bg-dark text-white p-3 mb-3 rounded">
+        <h3 class="mb-0">
+            <i class="fa-solid fa-circle-info me-2"></i>
+            Asset Details
+        </h3>
+    </div>
+}

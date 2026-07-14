@@ -1,0 +1,136 @@
+@model StoreApp.Models.ProductListViewModel
+
+<div class="card admin-card mb-4">
+
+    <div class="card-body">
+
+        <form asp-action="Index" method="get">
+
+            <div class="row g-3">
+
+                <div class="col-lg-6">
+
+                    <input asp-for="ProductParameters.SearchTerm"
+                           name="searchTerm"
+                           value="@Model.ProductParameters.SearchTerm"
+                           class="form-control rounded-4"
+                           placeholder="Search asset..." />
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <select name="orderBy"
+                            class="form-select rounded-4">
+
+                        <option value="">Sort By</option>
+                        <option value="name">Name (A-Z)</option>
+                        <option value="name_desc">Name (Z-A)</option>
+                        <option value="price">Price (Low → High)</option>
+                        <option value="price_desc">Price (High → Low)</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <button class="btn btn-primary w-100 rounded-4">
+
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-3">
+
+        @await Component.InvokeAsync("CategoriesMenu")
+
+    </div>
+
+    <div class="col-lg-9">
+
+        <div class="row g-4">
+
+            @foreach (var prd in Model.Products)
+            {
+                <partial name="_ProductCard" model="prd" />
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+@if (Model.MetaData.TotalPages > 1)
+{
+    <nav class="mt-5">
+
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item @(Model.MetaData.HasPrevious ? "" : "disabled")">
+
+                <a class="page-link rounded-start"
+                   asp-action="Index"
+                   asp-route-pageNumber="@(Model.MetaData.CurrentPage-1)"
+                   asp-route-pageSize="@Model.ProductParameters.PageSize"
+                   asp-route-searchTerm="@Model.ProductParameters.SearchTerm"
+                   asp-route-orderBy="@Model.ProductParameters.OrderBy">
+
+                    <i class="fa-solid fa-chevron-left"></i>
+
+                </a>
+
+            </li>
+
+            @for (int i = 1; i <= Model.MetaData.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.MetaData.CurrentPage ? "active" : "")">
+
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-pageNumber="@i"
+                       asp-route-pageSize="@Model.ProductParameters.PageSize"
+                       asp-route-searchTerm="@Model.ProductParameters.SearchTerm"
+                       asp-route-orderBy="@Model.ProductParameters.OrderBy">
+
+                        @i
+
+                    </a>
+
+                </li>
+            }
+
+            <li class="page-item @(Model.MetaData.HasNext ? "" : "disabled")">
+
+                <a class="page-link rounded-end"
+                   asp-action="Index"
+                   asp-route-pageNumber="@(Model.MetaData.CurrentPage+1)"
+                   asp-route-pageSize="@Model.ProductParameters.PageSize"
+                   asp-route-searchTerm="@Model.ProductParameters.SearchTerm"
+                   asp-route-orderBy="@Model.ProductParameters.OrderBy">
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+}

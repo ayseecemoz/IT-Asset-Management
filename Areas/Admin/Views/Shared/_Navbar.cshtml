@@ -1,0 +1,79 @@
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+
+        <a class="navbar-brand"
+           asp-area="Admin"
+           asp-controller="Dashboard"
+           asp-action="Index">
+            <i class="fa-solid fa-laptop me-2"></i>
+            IT Asset Management
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNavAltMarkup">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarNavAltMarkup">
+
+            <div class="navbar-nav me-auto">
+
+                <a class="nav-link"
+                   asp-area="Admin"
+                   asp-controller="Dashboard"
+                   asp-action="Index">
+                    Dashboard
+                </a>
+
+                <a class="nav-link"
+                   asp-area="Admin"
+                   asp-controller="Product"
+                   asp-action="Index">
+                    Products
+                </a>
+                <a class="nav-link"
+   asp-area="Admin"
+   asp-controller="User"
+   asp-action="Index">
+    Users
+</a>
+
+                <a class="nav-link"
+                   asp-area="Admin"
+                   asp-controller="Category"
+                   asp-action="Index">
+                    Categories
+                </a>
+
+            </div>
+
+            <div class="d-flex align-items-center">
+
+                <span class="text-white me-3">
+                    <i class="fa-solid fa-user me-2"></i>
+                    @User.Identity?.Name
+                </span>
+
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      asp-area=""
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button class="btn btn-outline-light">
+                        <i class="fa-solid fa-right-from-bracket me-2"></i>
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>

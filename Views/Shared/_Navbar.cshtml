@@ -1,0 +1,145 @@
+<nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           asp-controller="Home"
+           asp-action="Index">
+            <i class="fa-solid fa-laptop-code me-2"></i>
+            IT Asset Management
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarNav">
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        <i class="fa-solid fa-house me-1"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       asp-controller="Product"
+                       asp-action="Index">
+                        <i class="fa-solid fa-computer me-1"></i>
+                        Assets
+                        <span class="badge bg-light text-dark ms-1">
+                            @await Component.InvokeAsync("ProductSummary")
+                        </span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       asp-controller="Category"
+                       asp-action="Index">
+                        <i class="fa-solid fa-layer-group me-1"></i>
+                        Categories
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="d-flex align-items-center">
+
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <div class="dropdown">
+
+                        <button class="btn btn-outline-light dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+
+                            <i class="fa-solid fa-user me-2"></i>
+                            @User.Identity!.Name
+
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-area="Admin"
+                                       asp-controller="Dashboard"
+                                       asp-action="Index">
+                                        <i class="fa-solid fa-chart-line me-2"></i>
+                                        Dashboard
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-area="Admin"
+                                       asp-controller="Product"
+                                       asp-action="Index">
+                                        <i class="fa-solid fa-computer me-2"></i>
+                                        Manage Products
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-area="Admin"
+                                       asp-controller="Category"
+                                       asp-action="Index">
+                                        <i class="fa-solid fa-layer-group me-2"></i>
+                                        Manage Categories
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+                            }
+
+                            <li>
+                                <form asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="dropdown-item">
+                                        <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                        Logout
+                                    </button>
+
+                                </form>
+                            </li>
+
+                        </ul>
+
+                    </div>
+                }
+                else
+                {
+                    <a class="btn btn-outline-light"
+                       asp-controller="Account"
+                       asp-action="Login">
+                        <i class="fa-solid fa-right-to-bracket me-2"></i>
+                        Login
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>

@@ -1,0 +1,55 @@
+@model Entities.Dtos.ProductDto
+
+<h2>Update Product</h2>
+
+<form asp-action="Update"
+      method="post"
+      enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="ProductId" />
+    <input type="hidden" asp-for="ImageUrl" />
+
+    <div class="mb-3">
+        <label asp-for="ProductName" class="form-label"></label>
+        <input asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Product Image
+        </label>
+
+        <input type="file"
+               name="file"
+               class="form-control" />
+
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <div class="mb-3">
+
+            <img src="~/images/@Model.ImageUrl"
+                 width="180"
+                 class="img-thumbnail" />
+
+        </div>
+    }
+
+    <button class="btn btn-primary">
+        Save
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+

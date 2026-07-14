@@ -1,0 +1,39 @@
+@model Entities.Models.AppUser
+
+@{
+    ViewData["Title"] = "Delete User";
+}
+
+<h2 class="mb-4 text-danger">
+    <i class="fa-solid fa-trash me-2"></i>
+    Delete User
+</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete this user?
+</div>
+
+<div class="card p-4">
+
+    <p><strong>User Name:</strong> @Model.UserName</p>
+    <p><strong>Full Name:</strong> @Model.FullName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+
+    <form asp-action="Delete" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <button class="btn btn-danger">
+            <i class="fa-solid fa-trash me-2"></i>
+            Delete
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
