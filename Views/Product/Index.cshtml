@@ -53,26 +53,24 @@
 
 </div>
 
+<div class="mb-3">
+
+    <h5 class="fw-bold">
+        Assets
+    </h5>
+
+    <p class="text-muted mb-0">
+        Showing @Model.MetaData.TotalCount assets
+    </p>
+
+</div>
+
 <div class="row g-4">
 
-    <div class="col-lg-3">
-
-        @await Component.InvokeAsync("CategoriesMenu")
-
-    </div>
-
-    <div class="col-lg-9">
-
-        <div class="row g-4">
-
-            @foreach (var prd in Model.Products)
-            {
-                <partial name="_ProductCard" model="prd" />
-            }
-
-        </div>
-
-    </div>
+    @foreach (var prd in Model.Products)
+    {
+        <partial name="_ProductCard" model="prd" />
+    }
 
 </div>
 

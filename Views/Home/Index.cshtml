@@ -1,24 +1,168 @@
-@{
+ @{
     ViewData["Title"] = "Home";
 }
 
-<div class="hero text-center">
+<div class="container mt-5">
 
-    <i class="fa-solid fa-laptop-code hero-icon"></i>
+    <!-- Hero -->
 
-    <h1 class="display-4 fw-bold">
-        IT Asset Management System
-    </h1>
+    <div class="row align-items-center mb-5">
 
-    <p class="lead text-muted">
-        Manage laptops, desktops, monitors, printers and network devices from one centralized platform.
-    </p>
+        <div class="col-lg-6">
 
-    <a asp-controller="Product"
-       asp-action="Index"
-       class="btn btn-primary btn-lg mt-3 px-4">
-        <i class="fa-solid fa-computer me-2"></i>
-        Browse Assets
-    </a>
+            <h1 class="display-4 fw-bold">
+                IT Asset Management System
+            </h1>
+
+            <p class="lead text-muted mt-3">
+
+                A simple web application developed with ASP.NET Core MVC
+                to manage company IT assets such as laptops, monitors,
+                printers and networking devices.
+
+            </p>
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="btn btn-primary btn-lg mt-3">
+
+                <i class="fa-solid fa-computer me-2"></i>
+
+                Browse Assets
+
+            </a>
+
+        </div>
+
+        <div class="col-lg-6 text-center">
+
+            <img src="~/images/hero.png"
+                 class="img-fluid rounded shadow"
+                 style="max-height:400px;"
+                 alt="IT Asset">
+
+        </div>
+
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- Features -->
+
+    <div class="row text-center g-4">
+
+        <div class="col-md-3">
+
+            <i class="fa-solid fa-computer fa-3x text-primary mb-3"></i>
+
+            <h5 class="fw-bold">
+                Assets
+            </h5>
+
+            <p class="text-muted">
+                Manage company devices.
+            </p>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <i class="fa-solid fa-layer-group fa-3x text-success mb-3"></i>
+
+            <h5 class="fw-bold">
+                Categories
+            </h5>
+
+            <p class="text-muted">
+                Organize all assets.
+            </p>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <i class="fa-solid fa-users fa-3x text-warning mb-3"></i>
+
+            <h5 class="fw-bold">
+                Users
+            </h5>
+
+            <p class="text-muted">
+                User & role management.
+            </p>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <i class="fa-solid fa-shield-halved fa-3x text-danger mb-3"></i>
+
+            <h5 class="fw-bold">
+                Security
+            </h5>
+
+            <p class="text-muted">
+                ASP.NET Identity support.
+            </p>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- About -->
+
+    <div class="text-center">
+
+        <h2 class="fw-bold mb-3">
+
+            About This Project
+
+        </h2>
+
+        <p class="text-muted w-75 mx-auto">
+
+            This project was developed as a simple IT Asset Management System
+            using ASP.NET Core MVC. It allows administrators to manage assets,
+            categories and users in one place.
+
+        </p>
+
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- Technologies -->
+
+    <h2 class="text-center fw-bold mb-4">
+
+        Technologies Used
+
+    </h2>
+
+    <div class="d-flex justify-content-center flex-wrap gap-3 mb-5">
+
+        <span class="badge bg-primary fs-6 p-3">
+            ASP.NET Core MVC
+        </span>
+
+        <span class="badge bg-success fs-6 p-3">
+            Entity Framework Core
+        </span>
+
+        <span class="badge bg-secondary fs-6 p-3">
+            SQLite
+        </span>
+
+        <span class="badge bg-dark fs-6 p-3">
+            Bootstrap 5
+        </span>
+
+        <span class="badge bg-info fs-6 p-3">
+            ASP.NET Identity
+        </span>
+
+    </div>
 
 </div>

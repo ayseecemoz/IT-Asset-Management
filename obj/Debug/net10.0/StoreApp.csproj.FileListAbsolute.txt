@@ -266,7 +266,6 @@
 /Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/compressed/nezrqnk58p-{0}-muycvpuwrr-muycvpuwrr.gz
 /Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/compressed/v0zgfp0y55-{0}-87fc7y1x7t-87fc7y1x7t.gz
 /Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/compressed/yfc7ypekbg-{0}-mlv21k5csn-mlv21k5csn.gz
-/Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/compressed/1rwsgjw0ei-{0}-1d5l3wbteo-1d5l3wbteo.gz
 /Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/compressed/dbmt39un0j-{0}-c4fkc1emxk-c4fkc1emxk.gz
 /Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/compressed/kwmecbdtre-{0}-5ipweew5fc-5ipweew5fc.gz
 /Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/compressed/uprn925m48-{0}-m63nr5e1wm-m63nr5e1wm.gz
@@ -379,3 +378,5 @@
 /Users/ecemoz/MVC/Store/StoreApp/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 /Users/ecemoz/MVC/Store/StoreApp/bin/Debug/net10.0/Microsoft.IdentityModel.Tokens.dll
 /Users/ecemoz/MVC/Store/StoreApp/bin/Debug/net10.0/System.IdentityModel.Tokens.Jwt.dll
+/Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/StoreApp.sourcelink.json
+/Users/ecemoz/MVC/Store/StoreApp/obj/Debug/net10.0/compressed/1rwsgjw0ei-{0}-v2oemgb0fn-v2oemgb0fn.gz
